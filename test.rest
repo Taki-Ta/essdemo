@@ -1,0 +1,14 @@
+### health
+GET http://127.0.0.1:8000/api/health
+
+
+
+### user_new
+POST http://127.0.0.1:8000/api/user
+Content-Type: application/json
+
+{
+    "username":"admin",
+    "password":"123.zxc",
+    "email":"test@test.com"
+}
