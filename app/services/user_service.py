@@ -1,3 +1,5 @@
+import uuid
+
 from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -5,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.models.user import User
 from app.schemas.querybuild import QueryBuild, Relation
-from app.schemas.user import UserCreate, UserModify, UserRead
+from app.schemas.user import UserCreate, UserModify
 
 
 def create_user(db:Session,user: UserCreate):
@@ -34,7 +36,7 @@ def create_user(db:Session,user: UserCreate):
             400,"用户名已存在"
         )
 
-def list_users(qb: QueryBuild, db: Session) -> list[UserRead]:
+def list_users(qb: QueryBuild, db: Session):
     statement = select(User)
 
     if qb is not None and qb.field is not None and qb.value is not None:
@@ -54,7 +56,7 @@ def list_users(qb: QueryBuild, db: Session) -> list[UserRead]:
 
     return list(db.scalars(statement).all())
 
-def modify_user(user: UserModify, db: Session) -> User:
+def modify_user(user: UserModify, db: Session):
     existing_user = db.get(User, user.id)
     if existing_user is None:
         raise HTTPException(
@@ -87,3 +89,19 @@ def modify_user(user: UserModify, db: Session) -> User:
             status_code=409,
             detail="用户名已存在",
         ) from exc
+
+def delete_user(id:uuid.UUID,db:Session):
+    exist_user=db.get(User,id)
+    if exist_user is None:
+        raise HTTPException(
+            404,"用户不存在"
+        )
+    try:
+        db.delete(exist_user)
+        db.commit()
+        return exist_user
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            500,"删除失败"
+        ) 

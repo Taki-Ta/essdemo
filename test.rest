@@ -31,3 +31,5 @@ Content-Type: application/json
 }
 
 
+### delete_user
+DELETE  http://127.0.0.1:8000/api/user?id=019ee319-9f67-75a3-a0c6-d920056e67bb
