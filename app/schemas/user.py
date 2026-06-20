@@ -11,3 +11,8 @@ class UserRead(BaseModel):
     id: uuid.UUID
     username: str
     email: str
+
+class UserModify(BaseModel):
+    id:uuid.UUID
+    username:str
+    email:str

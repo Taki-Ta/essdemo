@@ -1,10 +1,28 @@
-from fastapi import APIRouter
-from app.schemas.user import UserCreate,UserRead
-from app.services.user_service import create_user
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from app.db.session import get_db
+from app.schemas.querybuild import QueryBuild
+from app.schemas.user import UserCreate, UserModify, UserRead
+from app.services.user_service import create_user, list_users, modify_user
 
 router = APIRouter(prefix="/user")
 
 
 @router.post("",response_model=UserRead)
-def user_new(user: UserCreate):
-    return create_user(user)
+def user_new(user: UserCreate,db:Session=Depends(get_db)):
+    return create_user(db,user)
+
+@router.get("", response_model=list[UserRead])
+def list_user(
+    qb: QueryBuild = Depends(),
+    db: Session = Depends(get_db),
+):
+    return list_users(qb,db)
+
+
+@router.put("", response_model=UserRead)
+def user_modify(
+    user: UserModify,
+    db: Session = Depends(get_db),
+):
+    return modify_user(user, db)

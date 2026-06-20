@@ -8,7 +8,26 @@ POST http://127.0.0.1:8000/api/user
 Content-Type: application/json
 
 {
-    "username":"admin",
+    "username":"test",
     "password":"123.zxc",
     "email":"test@test.com"
 }
+
+### list_user
+GET  http://127.0.0.1:8000/api/user
+
+### list_user
+GET  http://127.0.0.1:8000/api/user?field=username&value=e&relation=like
+
+
+### modify_user
+PUT http://127.0.0.1:8000/api/user
+Content-Type: application/json
+
+{
+    "id":"019ee304-c235-74c4-a233-f2092acaf3fb",
+    "username":"admin2",
+    "email":"test@test1.com"
+}
+
+
